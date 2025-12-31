@@ -74,11 +74,11 @@
     const videos = getVideoElements();
 
     if (isEnabled) {
-      // Apply YouTube blue tint directly to video - no blur, no overlay
+      // Apply YouTube Blur tint directly to video - no blur, no overlay
       const style = document.createElement("style");
       style.id = styleId;
       style.textContent = `
-        /* Apply YouTube blue tint directly to video using CSS filter - no blur */
+        /* Apply YouTube Blur tint directly to video using CSS filter - no blur */
         video.video-stream,
         video.html5-main-video,
         .html5-video-container video,

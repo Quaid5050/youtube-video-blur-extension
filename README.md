@@ -1,10 +1,10 @@
-# YouTube Blue Video Chrome Extension
+# YouTube Blur Video Chrome Extension
 
-A Chrome extension that applies a clean YouTube blue tint to videos with an easy enable/disable toggle. Features a modern dark-themed popup that matches YouTube's aesthetic.
+A Chrome extension that applies a clean YouTube Blur tint to videos with an easy enable/disable toggle. Features a modern dark-themed popup that matches YouTube's aesthetic.
 
 ## Features
 
-- **YouTube Blue Tint**: Applies a clean YouTube blue (#0d9bf2) filter to videos
+- **YouTube Blur Tint**: Applies a clean YouTube Blur (#0d9bf2) filter to videos
 - **No Blur Effects**: Uses direct CSS filters for crisp, clear video quality
 - **Smart Style Removal**: Automatically removes inline width/height/left/top styles when enabled
 - **Text Protection**: Video titles and metadata remain unaffected and clear
@@ -41,7 +41,7 @@ A Chrome extension that applies a clean YouTube blue tint to videos with an easy
 
 ## How it works
 
-The extension uses CSS filters directly on video elements to apply a YouTube blue tint:
+The extension uses CSS filters directly on video elements to apply a YouTube Blur tint:
 - Uses `sepia`, `saturate`, and `hue-rotate` filters for color transformation
 - No overlay or blur effects - clean and crisp
 - Automatically removes inline positioning styles (width, height, left, top) when enabled
