@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    .icon-container {
+      display: inline-block;
+      margin: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      background: white;
+      display: block;
+      margin: 10px auto;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      background: #0099ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <h1>YouTube Blue Extension - Icon Generator</h1>
+  <p>Right-click each icon and "Save image as..." to save as PNG</p>
+  
+  <div class="icon-container">
+    <h3>16x16</h3>
+    <canvas id="icon16" width="16" height="16"></canvas>
+    <button onclick="downloadIcon('icon16', 'icon16.png')">Download</button>
+  </div>
+  
+  <div class="icon-container">
+    <h3>48x48</h3>
+    <canvas id="icon48" width="48" height="48"></canvas>
+    <button onclick="downloadIcon('icon48', 'icon48.png')">Download</button>
+  </div>
+  
+  <div class="icon-container">
+    <h3>128x128</h3>
+    <canvas id="icon128" width="128" height="128"></canvas>
+    <button onclick="downloadIcon('icon128', 'icon128.png')">Download</button>
+  </div>
+
+  <script>
+    function drawIcon(ctx, size) {
+      const center = size / 2;
+      const radius = size * 0.47;
+      
+      // Background gradient
+      const bgGradient = ctx.createLinearGradient(0, 0, size, size);
+      bgGradient.addColorStop(0, '#00d4ff');
+      bgGradient.addColorStop(0.5, '#0099ff');
+      bgGradient.addColorStop(1, '#0066cc');
+      
+      // Draw background circle
+      ctx.beginPath();
+      ctx.arc(center, center, radius, 0, Math.PI * 2);
+      ctx.fillStyle = bgGradient;
+      ctx.fill();
+      ctx.strokeStyle = '#004499';
+      ctx.lineWidth = size * 0.015;
+      ctx.stroke();
+      
+      // Inner glow
+      ctx.beginPath();
+      ctx.arc(center, center, radius * 0.92, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+      ctx.lineWidth = size * 0.008;
+      ctx.stroke();
+      
+      // Play button triangle
+      const playSize = size * 0.35;
+      const playX = center - playSize * 0.15;
+      const playY = center - playSize * 0.5;
+      
+      const playGradient = ctx.createLinearGradient(playX, playY, playX + playSize, playY + playSize);
+      playGradient.addColorStop(0, '#ffffff');
+      playGradient.addColorStop(1, '#e0f2ff');
+      
+      ctx.beginPath();
+      ctx.moveTo(playX, playY);
+      ctx.lineTo(playX, playY + playSize);
+      ctx.lineTo(playX + playSize * 0.9, playY + playSize * 0.5);
+      ctx.closePath();
+      ctx.fillStyle = playGradient;
+      ctx.fill();
+      
+      // Accent lines (only for larger sizes)
+      if (size >= 48) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+        ctx.lineWidth = size * 0.023;
+        ctx.lineCap = 'round';
+        
+        const lineLength = size * 0.08;
+        // Top
+        ctx.beginPath();
+        ctx.moveTo(center, size * 0.16);
+        ctx.lineTo(center, size * 0.16 + lineLength);
+        ctx.stroke();
+        // Bottom
+        ctx.beginPath();
+        ctx.moveTo(center, size * 0.84);
+        ctx.lineTo(center, size * 0.84 - lineLength);
+        ctx.stroke();
+        // Left
+        ctx.beginPath();
+        ctx.moveTo(size * 0.16, center);
+        ctx.lineTo(size * 0.16 + lineLength, center);
+        ctx.stroke();
+        // Right
+        ctx.beginPath();
+        ctx.moveTo(size * 0.84, center);
+        ctx.lineTo(size * 0.84 - lineLength, center);
+        ctx.stroke();
+      }
+      
+      // Sparkles (only for larger sizes)
+      if (size >= 48) {
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        const sparkleSize = size * 0.015;
+        const sparklePos = size * 0.23;
+        ctx.beginPath();
+        ctx.arc(sparklePos, sparklePos, sparkleSize, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(size - sparklePos, sparklePos, sparkleSize, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(sparklePos, size - sparklePos, sparkleSize, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(size - sparklePos, size - sparklePos, sparkleSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    
+    function downloadIcon(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    
+    // Draw icons on load
+    window.onload = function() {
+      const sizes = [16, 48, 128];
+      sizes.forEach(size => {
+        const canvas = document.getElementById(`icon${size}`);
+        const ctx = canvas.getContext('2d');
+        drawIcon(ctx, size);
+      });
+    };
+  </script>
+</body>
+</html>
+

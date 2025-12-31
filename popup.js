@@ -29,8 +29,13 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   function updateStatus(isEnabled) {
-    status.textContent = isEnabled ? 'Blue filter is ON' : 'Blue filter is OFF';
-    status.style.color = isEnabled ? '#2196F3' : '#999';
+    if (isEnabled) {
+      status.textContent = 'Active';
+      status.className = 'status-text';
+    } else {
+      status.textContent = 'Inactive';
+      status.className = 'status-text off';
+    }
   }
 });
 
